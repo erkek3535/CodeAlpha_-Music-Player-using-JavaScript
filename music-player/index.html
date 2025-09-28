@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="music-player">
+        <!-- Album Art Section -->
+        <div class="album-art">
+            <img id="album-image" src="assets/default-album.jpg" alt="Album Art">
+            <div class="vinyl-effect"></div>
+        </div>
+
+        <!-- Song Information -->
+        <div class="song-info">
+            <h2 id="song-title">Blinding Lights</h2>
+            <p id="artist-name">The Weeknd</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+            <div class="progress-bar">
+                <div id="progress" class="progress-fill"></div>
+                <div id="progress-handle" class="progress-handle"></div>
+            </div>
+            <span id="total-time">0:00</span>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button id="shuffle-btn" class="control-btn">
+                <i class="fas fa-random"></i>
+            </button>
+            <button id="prev-btn" class="control-btn">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button id="play-pause-btn" class="control-btn play-btn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button id="next-btn" class="control-btn">
+                <i class="fas fa-step-forward"></i>
+            </button>
+            <button id="repeat-btn" class="control-btn">
+                <i class="fas fa-redo"></i>
+            </button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-container">
+            <i class="fas fa-volume-down"></i>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" class="volume-slider">
+            <i class="fas fa-volume-up"></i>
+        </div>
+
+        <!-- Playlist Toggle -->
+        <div class="playlist-toggle">
+            <button id="playlist-btn" class="control-btn">
+                <i class="fas fa-list"></i>
+                <span>Playlist</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Playlist Section -->
+    <div id="playlist-container" class="playlist-container hidden">
+        <div class="playlist-header">
+            <h3>Playlist</h3>
+            <button id="close-playlist" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="playlist">
+            <div class="playlist-item active" data-src="audio/blinding_lights.mp3" data-title="Blinding Lights" data-artist="The Weeknd">
+                <div class="song-details">
+                    <span class="song-name">Blinding Lights</span>
+                    <span class="song-artist">The Weeknd</span>
+                </div>
+                <span class="song-duration">3:20</span>
+            </div>
+            <div class="playlist-item" data-src="audio/shape_of_you.mp3" data-title="Shape of You" data-artist="Ed Sheeran">
+                <div class="song-details">
+                    <span class="song-name">Shape of You</span>
+                    <span class="song-artist">Ed Sheeran</span>
+                </div>
+                <span class="song-duration">3:53</span>
+            </div>
+            <div class="playlist-item" data-src="audio/bad_guy.mp3" data-title="Bad Guy" data-artist="Billie Eilish">
+                <div class="song-details">
+                    <span class="song-name">Bad Guy</span>
+                    <span class="song-artist">Billie Eilish</span>
+                </div>
+                <span class="song-duration">3:14</span>
+            </div>
+            <div class="playlist-item" data-src="audio/watermelon_sugar.mp3" data-title="Watermelon Sugar" data-artist="Harry Styles">
+                <div class="song-details">
+                    <span class="song-name">Watermelon Sugar</span>
+                    <span class="song-artist">Harry Styles</span>
+                </div>
+                <span class="song-duration">2:54</span>
+            </div>
+            <div class="playlist-item" data-src="audio/levitating.mp3" data-title="Levitating" data-artist="Dua Lipa">
+                <div class="song-details">
+                    <span class="song-name">Levitating</span>
+                    <span class="song-artist">Dua Lipa</span>
+                </div>
+                <span class="song-duration">3:23</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
